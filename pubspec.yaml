@@ -1,0 +1,10 @@
+name: _
+publish_to: none
+
+workspace:
+  - server
+  - packages/migrator
+  - packages/migrator_postgres
+
+environment:
+  sdk: ^3.8.1

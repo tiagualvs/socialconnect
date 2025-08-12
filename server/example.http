@@ -1,0 +1,41 @@
+@accessToken = eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJ0b2tlbiIsImlhdCI6MTc1NDk1NDQ4NiwiZXhwIjoxNzU0OTU1Mzg2LCJzdWIiOiIwS3duV2wxSGpPMlhuSWZUbFRSb0QiLCJpc3MiOiJzb2NpYWwtY29ubmVjdCIsImp0aSI6IjBLd25YYTZKVmVRYUhyZWhxMHBoTiJ9.c8GdwEAVqptJpFcVbwbKwya0HFv3zXPW0uM_zZ8S2BcfNOpNJSdeVwtGWn1P1XKRhuct5eKVA4D4iGSAPaEV_u-PUzVUBSA4xhghxr6De_a2FHMRwdbJw1vvo2MhRzhXAYeOpYF_G3jTWQq4rqxVfriwkWtVOkl52WI6AHlznbJpRnirpWen-ptEBO0dxTDfOYsq4BZ7EKpllwJ57SQMdWnYpZVvKXt2hh-EV4kvUIP10zIkOkZHtnsMB5RNP9vU0Yv8ZrLOjqiJfCg3OIA_3_VcGa66xotsRi7gEOGX7QMqCYfzcr9q2SX9qNB8ajldJQpGdtdsQ8I5RzaY0jx_7Q
+@refreshToken = eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJyZWZyZXNoIiwiaWF0IjoxNzU0OTU0MTMxLCJleHAiOjE3NTU1NTg5MzEsInN1YiI6IjBLd25XbDFIak8yWG5JZlRsVFJvRCIsImlzcyI6InNvY2lhbC1jb25uZWN0IiwianRpIjoiMEt3bldRcVJ2RjB0eUJEclZ5QmVFIn0.EVJ0JjERpLZtFcl_IyZBcTqlB-VkNYV8kUKU1PiOm2IJC6GiCecIDFf_ctORILQG0ydK0LVqZOoFl2QiSmpPqXD2Z3m-KtyWQ9jh5rYODRLN6kYDoVcPmCkvEE8HM2Ussf5VGerHxKCbzPs4p1s8MQesYNOyWQ46idt7dy4h82wCFiRMCD5yzKa2sPSg7EwA4P8H1HvskbDVG82Z0XoPAF9yHtCuXIg_eBjpmWTv3EWGh8ggvxYtmvFOBCIJsP9qwwwCvJp9CKYK93_mwgMYwu3yWtJQJskEHx7kleeaG8EJpSGcGStTtPJHmSgWX1CgFJGCrMBFmi7C17PDC8ZS3Q
+
+@url = http://localhost:8080/api/v1
+
+###
+
+POST {{url}}/auth/sign-up HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Tiago Alves",
+    "username": "tiagualvs",
+    "email": "TIAGO@GMAIL.COM",
+    "password": "Abc@123"
+}
+
+###
+
+POST {{url}}/auth/sign-in HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "TIAGO@GMAIL.COM",
+    "password": "Abc@123"
+}
+
+###
+
+POST {{url}}/auth/refresh HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh_token": "{{refreshToken}}"
+}   
+
+### 
+
+POST {{url}}/auth/sign-out HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
